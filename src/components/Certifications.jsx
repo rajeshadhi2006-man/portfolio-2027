@@ -44,7 +44,9 @@ export default function Certifications() {
     fetchCertifications()
       .then((rows) => {
         if (!active || !rows.length) return;
-        setItems(rows);
+        const dbTitles = new Set(rows.map((r) => r.title));
+        const localOnly = certifications.items.filter((item) => !dbTitles.has(item.title));
+        setItems([...localOnly, ...rows]);
       })
       .catch(() => {
         // Keep 24/7 bundled certifications & certificate images when Supabase is paused
@@ -52,7 +54,7 @@ export default function Certifications() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [certifications.items]);
 
   const visibleItems = items.filter((item) => {
     if (filter === 'credentials') return Boolean(item.hasCredential);

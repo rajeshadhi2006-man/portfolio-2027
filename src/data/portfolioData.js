@@ -40,7 +40,7 @@ export const PORTFOLIO_DATA = {
     { value: 10, suffix: "+", label: "TECHNOLOGIES USED" },
     { value: 10, suffix: "", label: "HACKATHONS ATTENDED" },
     { value: 2, suffix: "", label: "HACKATHON WINNER" },
-    { value: 8, suffix: "", label: "COURSES & CERTIFICATIONS" },
+    { value: 9, suffix: "", label: "COURSES & CERTIFICATIONS" },
   ],
 
   projects: [
@@ -338,6 +338,21 @@ export const PORTFOLIO_DATA = {
         credentialUrl:
           "https://www.credly.com/badges/146ca091-3216-4d34-98d6-78e897a2226b/public_url",
         certificateImage: "/certificates/craft-precise-prompts.png",
+      },
+      {
+        kind: "DIGITAL BADGE",
+        hasCredential: true,
+        status: "COMPLETED",
+        title: "Cybersecurity Defense Analyst Career Path",
+        issuer: "Cisco Networking Academy • Credly",
+        year: "Dec 11, 2026",
+        summary:
+          "Completed the Cybersecurity Defense Analyst Career Path covering MITRE ATT&CK, SOC operations, Splunk & SPL, Risk-Based Alerting, SOAR playbooks, structured incident investigation, and PEAK Threat Hunting.",
+        credentialLabel: "Credential ID",
+        credentialId: "6fb6da74-4525-45f8-ba38-5477524b630a",
+        credentialUrl:
+          "https://www.credly.com/badges/6fb6da74-4525-45f8-ba38-5477524b630a/public_url",
+        certificateImage: "/certificates/cybersecurity-defense-analyst.png",
       },
       {
         kind: "DIGITAL BADGE",

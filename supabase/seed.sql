@@ -87,7 +87,7 @@ on conflict (id) do update set
   visual_type = excluded.visual_type,
   sort_order = excluded.sort_order;
 
--- 2. Seed 8 Courses & Certifications
+-- 2. Seed 9 Courses & Certifications
 delete from public.certifications;
 insert into public.certifications (
   kind, has_credential, status, title, issuer, year, summary,
@@ -111,11 +111,19 @@ insert into public.certifications (
 ),
 (
   'DIGITAL BADGE', true, 'COMPLETED',
+  'Cybersecurity Defense Analyst Career Path', 'Cisco Networking Academy • Credly', 'Dec 11, 2026',
+  'Completed the Cybersecurity Defense Analyst Career Path covering MITRE ATT&CK, SOC operations, Splunk & SPL, Risk-Based Alerting, SOAR playbooks, structured incident investigation, and PEAK Threat Hunting.',
+  'Credential ID', '6fb6da74-4525-45f8-ba38-5477524b630a',
+  'https://www.credly.com/badges/6fb6da74-4525-45f8-ba38-5477524b630a/public_url',
+  'certificates/cybersecurity-defense-analyst.png', 3
+),
+(
+  'DIGITAL BADGE', true, 'COMPLETED',
   'Ethical Hacker', 'Cisco Networking Academy • Credly', 'Jun 19, 2026',
   'Completed foundational training in ethical hacking concepts, identifying security weaknesses, and understanding offensive security principles.',
   'Credential ID', 'b5dfdd1e-26eb-411c-a6e4-dc01ec271bc1',
   'https://www.credly.com/badges/b5dfdd1e-26eb-411c-a6e4-dc01ec271bc1/public_url',
-  'certificates/ethical-hacker.png', 3
+  'certificates/ethical-hacker.png', 4
 ),
 (
   'DIGITAL BADGE', true, 'COMPLETED',
@@ -123,7 +131,7 @@ insert into public.certifications (
   'Completed introductory cybersecurity learning covering cybersecurity fundamentals, common threats, and the importance of protecting digital systems and networks.',
   'Credential ID', '47a03ec5-e453-4235-af35-8b733cb3fd48',
   'https://www.credly.com/badges/47a03ec5-e453-4235-af35-8b733cb3fd48/public_url',
-  'certificates/intro-to-cybersecurity.png', 4
+  'certificates/intro-to-cybersecurity.png', 5
 ),
 (
   'COURSE CERTIFICATE', true, 'COMPLETED • 15 HRS',
@@ -131,25 +139,25 @@ insert into public.certifications (
   'Completed the IBM SkillsBuild learning activity and received a shareable completion certificate.',
   'Activity ID', 'URL-9817D4B0366D',
   'https://skills.yourlearning.ibm.com/certificate/share/75e4e26dc3ewogICJvYmplY3RJZCIgOiAiVVJMLTk4MTdENEIwMzY2RCIsCiAgIm9iamVjdFR5cGUiIDogIkFDVElWSVRZIiwKICAibGVhcm5lckNOVU0iIDogIjU2NzcyODdSRUciCn0c8ba04dce0-10',
-  'certificates/ibm-qradar-siem.png', 5
+  'certificates/ibm-qradar-siem.png', 6
 ),
 (
   'COURSE CERTIFICATE', true, 'COMPLETED',
   'Introduction to Kali Linux Basics', 'Simplilearn SkillUP', 'Aug 21, 2026',
   'Completed the Introduction to Kali Linux Basics online course, building foundational skills in Kali Linux security environments and tooling.',
   'Certificate Code', '10631955', null,
-  'certificates/kali-linux-basics.png', 6
+  'certificates/kali-linux-basics.png', 7
 ),
 (
   'COURSE CERTIFICATE', true, 'COMPLETED',
   'Digital Application Fundamentals (STEM)', 'FutureSkills Prime • NASSCOM IT-ITeS SSC', 'Mar 23, 2026',
   'Completed Digital Application Fundamentals (STEM), aligned to competency standards developed by IT-ITeS Sector Skills Council Nasscom in collaboration with Industry and Government.',
   'Certificate ID', '26230333842', null,
-  'certificates/digital-application-fundamentals.png', 7
+  'certificates/digital-application-fundamentals.png', 8
 ),
 (
   'COURSE', false, 'COURSEWORK',
   'Computer Science & Engineering (Cyber Security)', 'Academic & Applied Specialization', 'Ongoing',
   'Core coursework covering network security, full-stack software engineering, artificial intelligence, computer vision, and automated security operations.',
-  null, null, null, null, 8
+  null, null, null, null, 9
 );
