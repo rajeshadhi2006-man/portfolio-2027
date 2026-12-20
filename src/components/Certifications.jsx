@@ -44,9 +44,12 @@ export default function Certifications() {
     fetchCertifications()
       .then((rows) => {
         if (!active || !rows.length) return;
-        const dbTitles = new Set(rows.map((r) => r.title));
+        const filteredRows = rows.filter(
+          (r) => r.title !== 'Computer Science & Engineering (Cyber Security)'
+        );
+        const dbTitles = new Set(filteredRows.map((r) => r.title));
         const localOnly = certifications.items.filter((item) => !dbTitles.has(item.title));
-        setItems([...localOnly, ...rows]);
+        setItems([...localOnly, ...filteredRows]);
       })
       .catch(() => {
         // Keep 24/7 bundled certifications & certificate images when Supabase is paused

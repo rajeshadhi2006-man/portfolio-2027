@@ -40,7 +40,7 @@ export const PORTFOLIO_DATA = {
     { value: 10, suffix: "+", label: "TECHNOLOGIES USED" },
     { value: 10, suffix: "", label: "HACKATHONS ATTENDED" },
     { value: 2, suffix: "", label: "HACKATHON WINNER" },
-    { value: 9, suffix: "", label: "COURSES & CERTIFICATIONS" },
+    { value: 8, suffix: "", label: "COURSES & CERTIFICATIONS" },
   ],
 
   projects: [
@@ -426,20 +426,6 @@ export const PORTFOLIO_DATA = {
         credentialId: "26230333842",
         credentialUrl: null,
         certificateImage: "/certificates/digital-application-fundamentals.png",
-      },
-      {
-        kind: "COURSE",
-        hasCredential: false,
-        status: "COURSEWORK",
-        title: "Computer Science & Engineering (Cyber Security)",
-        issuer: "Academic & Applied Specialization",
-        year: "Ongoing",
-        summary:
-          "Core coursework covering network security, full-stack software engineering, artificial intelligence, computer vision, and automated security operations.",
-        credentialLabel: null,
-        credentialId: null,
-        credentialUrl: null,
-        certificateImage: null,
       },
     ],
   },

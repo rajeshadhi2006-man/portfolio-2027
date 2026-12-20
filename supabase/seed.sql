@@ -87,7 +87,7 @@ on conflict (id) do update set
   visual_type = excluded.visual_type,
   sort_order = excluded.sort_order;
 
--- 2. Seed 9 Courses & Certifications
+-- 2. Seed 8 Courses & Certifications
 delete from public.certifications;
 insert into public.certifications (
   kind, has_credential, status, title, issuer, year, summary,
@@ -154,10 +154,4 @@ insert into public.certifications (
   'Completed Digital Application Fundamentals (STEM), aligned to competency standards developed by IT-ITeS Sector Skills Council Nasscom in collaboration with Industry and Government.',
   'Certificate ID', '26230333842', null,
   'certificates/digital-application-fundamentals.png', 8
-),
-(
-  'COURSE', false, 'COURSEWORK',
-  'Computer Science & Engineering (Cyber Security)', 'Academic & Applied Specialization', 'Ongoing',
-  'Core coursework covering network security, full-stack software engineering, artificial intelligence, computer vision, and automated security operations.',
-  null, null, null, null, 9
 );
