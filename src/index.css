@@ -1309,6 +1309,71 @@ body {
   letter-spacing: 0.05em;
 }
 
+/* Internships */
+.internships-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.internship-card {
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.internship-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.internship-mode-pill.is-remote {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+.internship-mode-pill.is-offline {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  color: #6ee7b7;
+}
+
+.internship-title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 800;
+  margin: 0;
+  color: #ffffff;
+}
+
+.internship-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.internship-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.internship-meta-icon {
+  color: var(--crimson-bright);
+  flex-shrink: 0;
+}
+
 /* Courses & Certifications */
 .certs-header-row {
   display: flex;
@@ -1913,6 +1978,7 @@ body {
   .about-grid,
   .projects-grid,
   .skills-grid,
+  .internships-grid,
   .stats-strip,
   .stack-categories {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1949,6 +2015,7 @@ body {
 
   .projects-grid,
   .skills-grid,
+  .internships-grid,
   .stats-strip,
   .contact-quick-grid,
   .form-row-2,

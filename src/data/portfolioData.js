@@ -19,6 +19,7 @@ export const PORTFOLIO_DATA = {
     { label: "PROJECTS", href: "#projects" },
     { label: "ABOUT", href: "#about" },
     { label: "SKILLS", href: "#skills" },
+    { label: "INTERNSHIPS", href: "#internships" },
     { label: "CERTIFICATIONS", href: "#certifications" },
     { label: "CONTACT", href: "#contact" },
   ],
@@ -305,6 +306,21 @@ export const PORTFOLIO_DATA = {
       ],
     },
   ],
+
+  internships: {
+    eyebrow: "INDUSTRY EXPERIENCE",
+    items: [
+      {
+        name: "Cyber Security Internship",
+        domain: "CYBER SECURITY",
+        durationWithDate: "15 June 2026 – 1 July 2026",
+        mode: "Offline",
+        companyName: "Praapthi Softech",
+        companyWebsite: "https://praapthisoftech.com/",
+        certificateImage: "/internships/praapthi-softech-cyber-security.png",
+      },
+    ],
+  },
 
   certifications: {
     eyebrow: "CREDENTIALS & PROFESSIONAL LEARNING",

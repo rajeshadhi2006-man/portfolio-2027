@@ -6,6 +6,7 @@ import Hero from './components/Hero';
 import Projects from './components/Projects';
 import About from './components/About';
 import SkillsAndStack from './components/SkillsAndStack';
+import Internships from './components/Internships';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -40,6 +41,7 @@ export default function App() {
         <Projects />
         <About />
         <SkillsAndStack />
+        <Internships />
         <Certifications />
         <Contact messageDraft={messageDraft} onMessageDraftChange={setMessageDraft} />
       </main>
