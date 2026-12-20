@@ -31,8 +31,7 @@ export const PORTFOLIO_DATA = {
       "Computer Science Engineering student passionate about cybersecurity, AI-powered applications, and automation. Building practical projects focused on digital security, intelligent systems, and real-world problem-solving.",
     primaryCta: { label: "EXPLORE MY WORK", href: "#projects" },
     secondaryCta: { label: "GET IN TOUCH", href: "#contact" },
-    portraitSrc:
-      "https://nzklawernokrkknceodw.supabase.co/storage/v1/object/public/portfolio-assets/portrait.png",
+    portraitSrc: "/portrait.png",
     portraitAlt: "Rajesh S studio portrait",
   },
 
@@ -42,6 +41,140 @@ export const PORTFOLIO_DATA = {
     { value: 10, suffix: "", label: "HACKATHONS ATTENDED" },
     { value: 2, suffix: "", label: "HACKATHON WINNER" },
     { value: 8, suffix: "", label: "COURSES & CERTIFICATIONS" },
+  ],
+
+  projects: [
+    {
+      id: "01",
+      title: "Autonomous Security Engineer (ASE)",
+      category: "AI-BASED CYBERSECURITY / SECURITY AUTOMATION",
+      shortDesc:
+        "AI-assisted cybersecurity platform automating network reconnaissance, vulnerability scanning, and intelligent reporting.",
+      abstractPoints: [
+        "An AI-assisted cybersecurity platform designed to automate security assessment and monitoring.",
+        "Integrates security tools to perform network reconnaissance and vulnerability scanning.",
+        "Uses Nmap, WhatWeb and Nuclei to identify network assets, web technologies and potential vulnerabilities.",
+        "Integrates OpenAI models to assist with security analysis and intelligent reporting.",
+        "Provides a unified dashboard for managing security assessments and security operations.",
+      ],
+      stack: [
+        "Python",
+        "FastAPI",
+        "Supabase",
+        "OpenAI GPT-4o / 4o-mini",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Nmap",
+        "WhatWeb",
+        "Nuclei",
+        "Kali Linux",
+      ],
+      visualType: "security",
+    },
+    {
+      id: "02",
+      title: "DoSJE – Smart Real-Time Monitoring & Inspection",
+      category: "MOBILE APPLICATION / GOVERNMENT TECHNOLOGY",
+      shortDesc:
+        "Smart mobile application for real-time monitoring, geofenced field inspections, attendance, and anomaly detection.",
+      abstractPoints: [
+        "A smart mobile application designed to support real-time monitoring and inspection of government schemes.",
+        "Supports field-level monitoring and employee attendance management.",
+        "Uses geofencing and geo-tagged evidence to support location-based verification.",
+        "Includes CCTV monitoring and AI-assisted anomaly detection concepts.",
+        "Connects mobile application activities with a centralized government dashboard.",
+      ],
+      stack: ["Flutter", "Python", "FastAPI", "Supabase", "SQLite", "YOLO", "Face Recognition"],
+      visualType: "telemetry",
+    },
+    {
+      id: "03",
+      title: "Smart Parking System Using YOLOv8n",
+      category: "ARTIFICIAL INTELLIGENCE / COMPUTER VISION",
+      shortDesc:
+        "AI-based smart parking system using YOLOv8n visual detection to track vehicle occupancy and space availability.",
+      abstractPoints: [
+        "An AI-based smart parking system designed to monitor parking space availability.",
+        "Uses YOLOv8n for visual detection of vehicles and parking spaces.",
+        "Processes visual information to identify parking occupancy.",
+        "Helps improve parking-space utilization and reduce manual monitoring.",
+        "Demonstrates the application of computer vision in smart parking management.",
+      ],
+      stack: ["YOLOv8n", "Computer Vision", "Python"],
+      visualType: "vision",
+    },
+    {
+      id: "04",
+      title: "AI Image Detection System",
+      category: "MACHINE LEARNING / IMAGE AUTHENTICATION",
+      shortDesc:
+        "Three-stage image verification combining an independent ML model on Hugging Face, footprint verification, and metadata analysis.",
+      abstractPoints: [
+        "Developed an image detection system using a machine learning model created independently.",
+        "Designed to identify AI-generated and real images.",
+        "Hosted the custom detection model on Hugging Face.",
+        "Includes footprint verification and image metadata analysis.",
+        "Combines three verification steps: ML-based detection, footprint verification and metadata analysis.",
+      ],
+      stack: [
+        "Python",
+        "Machine Learning",
+        "Hugging Face",
+        "Image Processing",
+        "Metadata Analysis",
+        "Footprint Verification",
+      ],
+      visualType: "metrics",
+    },
+    {
+      id: "05",
+      title: "Smart Campus Optimizer",
+      category: "AI / SMART CAMPUS MANAGEMENT",
+      shortDesc:
+        "AI-powered campus space optimizer using YOLOv8n live classroom feeds to count occupancy and free capacity.",
+      abstractPoints: [
+        "An AI-powered system designed to improve campus space utilization.",
+        "Uses YOLOv8n computer vision to detect and count students in classrooms.",
+        "Analyzes classroom occupancy using live camera feeds.",
+        "Calculates available classroom space based on room capacity.",
+        "Supports better classroom allocation and campus resource management.",
+      ],
+      stack: ["YOLOv8n", "Computer Vision", "Python"],
+      visualType: "vision",
+    },
+    {
+      id: "06",
+      title: "AI-Driven Fraud Detection",
+      category: "ARTIFICIAL INTELLIGENCE / FRAUD DETECTION",
+      shortDesc:
+        "AI-based fraud monitoring application analyzing transaction data to flag suspicious patterns through a clean React UI.",
+      abstractPoints: [
+        "An AI-based application designed to identify potentially fraudulent activities.",
+        "Focuses on analyzing data to recognize suspicious patterns.",
+        "Aims to support intelligent fraud identification and monitoring.",
+        "Provides a user-friendly interface for interacting with detection results.",
+        "Applies data-driven analysis to support digital security.",
+      ],
+      stack: ["Python", "React"],
+      visualType: "telemetry",
+    },
+    {
+      id: "07",
+      title: "Cyber Shield",
+      category: "CYBERSECURITY / NETWORK SECURITY",
+      shortDesc:
+        "Network security assessment tool leveraging Nmap and Kali Linux to discover connected devices, open ports, and services.",
+      abstractPoints: [
+        "A cybersecurity project focused on identifying potential network security risks.",
+        "Uses Nmap to perform network scanning and discover connected devices.",
+        "Helps identify open ports and running network services.",
+        "Supports network reconnaissance and security assessment.",
+        "Improves network visibility and security awareness.",
+      ],
+      stack: ["Nmap", "Kali Linux", "Network Scanning", "Network Reconnaissance"],
+      visualType: "security",
+    },
   ],
 
   about: {
@@ -175,6 +308,125 @@ export const PORTFOLIO_DATA = {
 
   certifications: {
     eyebrow: "CREDENTIALS & PROFESSIONAL LEARNING",
+    items: [
+      {
+        kind: "DIGITAL BADGE",
+        hasCredential: true,
+        status: "COMPLETED",
+        title: "Cybersecurity Fundamentals",
+        issuer: "IBM SkillsBuild",
+        year: "Mar 05, 2026",
+        summary:
+          "Completed foundational learning in cybersecurity concepts, security principles, threats, vulnerabilities, and defensive practices.",
+        credentialLabel: "Credential ID",
+        credentialId: "035c2c7b-7585-482b-8a05-33927799577e",
+        credentialUrl:
+          "https://www.credly.com/badges/035c2c7b-7585-482b-8a05-33927799577e/public_url",
+        certificateImage: "/certificates/cybersecurity-fundamentals.png",
+      },
+      {
+        kind: "DIGITAL BADGE",
+        hasCredential: true,
+        status: "COMPLETED",
+        title: "Craft Precise Prompts for AI Models",
+        issuer: "IBM SkillsBuild • Credly",
+        year: "Mar 18, 2026",
+        summary:
+          "Completed learning focused on prompt engineering techniques and creating precise, effective prompts for AI models.",
+        credentialLabel: "Credential ID",
+        credentialId: "146ca091-3216-4d34-98d6-78e897a2226b",
+        credentialUrl:
+          "https://www.credly.com/badges/146ca091-3216-4d34-98d6-78e897a2226b/public_url",
+        certificateImage: "/certificates/craft-precise-prompts.png",
+      },
+      {
+        kind: "DIGITAL BADGE",
+        hasCredential: true,
+        status: "COMPLETED",
+        title: "Ethical Hacker",
+        issuer: "Cisco Networking Academy • Credly",
+        year: "Jun 19, 2026",
+        summary:
+          "Completed foundational training in ethical hacking concepts, identifying security weaknesses, and understanding offensive security principles.",
+        credentialLabel: "Credential ID",
+        credentialId: "b5dfdd1e-26eb-411c-a6e4-dc01ec271bc1",
+        credentialUrl:
+          "https://www.credly.com/badges/b5dfdd1e-26eb-411c-a6e4-dc01ec271bc1/public_url",
+        certificateImage: "/certificates/ethical-hacker.png",
+      },
+      {
+        kind: "DIGITAL BADGE",
+        hasCredential: true,
+        status: "COMPLETED",
+        title: "Introduction to Cybersecurity",
+        issuer: "Cisco Networking Academy",
+        year: "Mar 28, 2026",
+        summary:
+          "Completed introductory cybersecurity learning covering cybersecurity fundamentals, common threats, and the importance of protecting digital systems and networks.",
+        credentialLabel: "Credential ID",
+        credentialId: "47a03ec5-e453-4235-af35-8b733cb3fd48",
+        credentialUrl:
+          "https://www.credly.com/badges/47a03ec5-e453-4235-af35-8b733cb3fd48/public_url",
+        certificateImage: "/certificates/intro-to-cybersecurity.png",
+      },
+      {
+        kind: "COURSE CERTIFICATE",
+        hasCredential: true,
+        status: "COMPLETED • 15 HRS",
+        title: "IBM QRadar SIEM Foundation Badge",
+        issuer: "IBM SkillsBuild • Security Learning Academy",
+        year: "Dec 01, 2026",
+        summary:
+          "Completed the IBM SkillsBuild learning activity and received a shareable completion certificate.",
+        credentialLabel: "Activity ID",
+        credentialId: "URL-9817D4B0366D",
+        credentialUrl:
+          "https://skills.yourlearning.ibm.com/certificate/share/75e4e26dc3ewogICJvYmplY3RJZCIgOiAiVVJMLTk4MTdENEIwMzY2RCIsCiAgIm9iamVjdFR5cGUiIDogIkFDVElWSVRZIiwKICAibGVhcm5lckNOVU0iIDogIjU2NzcyODdSRUciCn0c8ba04dce0-10",
+        certificateImage: "/certificates/ibm-qradar-siem.png",
+      },
+      {
+        kind: "COURSE CERTIFICATE",
+        hasCredential: true,
+        status: "COMPLETED",
+        title: "Introduction to Kali Linux Basics",
+        issuer: "Simplilearn SkillUP",
+        year: "Aug 21, 2026",
+        summary:
+          "Completed the Introduction to Kali Linux Basics online course, building foundational skills in Kali Linux security environments and tooling.",
+        credentialLabel: "Certificate Code",
+        credentialId: "10631955",
+        credentialUrl: null,
+        certificateImage: "/certificates/kali-linux-basics.png",
+      },
+      {
+        kind: "COURSE CERTIFICATE",
+        hasCredential: true,
+        status: "COMPLETED",
+        title: "Digital Application Fundamentals (STEM)",
+        issuer: "FutureSkills Prime • NASSCOM IT-ITeS SSC",
+        year: "Mar 23, 2026",
+        summary:
+          "Completed Digital Application Fundamentals (STEM), aligned to competency standards developed by IT-ITeS Sector Skills Council Nasscom in collaboration with Industry and Government.",
+        credentialLabel: "Certificate ID",
+        credentialId: "26230333842",
+        credentialUrl: null,
+        certificateImage: "/certificates/digital-application-fundamentals.png",
+      },
+      {
+        kind: "COURSE",
+        hasCredential: false,
+        status: "COURSEWORK",
+        title: "Computer Science & Engineering (Cyber Security)",
+        issuer: "Academic & Applied Specialization",
+        year: "Ongoing",
+        summary:
+          "Core coursework covering network security, full-stack software engineering, artificial intelligence, computer vision, and automated security operations.",
+        credentialLabel: null,
+        credentialId: null,
+        credentialUrl: null,
+        certificateImage: null,
+      },
+    ],
   },
 
   contact: {

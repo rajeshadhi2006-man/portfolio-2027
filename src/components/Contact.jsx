@@ -45,7 +45,15 @@ export default function Contact({ messageDraft, onMessageDraftChange }) {
       setFeedback({ type: 'success', text: 'Message sent and stored in Supabase!' });
       setTimeout(() => setFeedback(null), 5000);
     } else {
-      setFeedback({ type: 'error', text: result.error || 'Failed to save message.' });
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name.trim()}`);
+      const body = encodeURIComponent(
+        `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${messageDraft.trim()}`
+      );
+      setFeedback({
+        type: 'error',
+        text: 'Database is currently asleep. Use direct email below to send immediately:',
+        mailtoHref: `mailto:${contact.email}?subject=${subject}&body=${body}`,
+      });
     }
   };
 
@@ -164,17 +172,27 @@ export default function Contact({ messageDraft, onMessageDraftChange }) {
               </button>
 
               {feedback && (
-                <span
+                <div
                   role="status"
                   style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '0.6rem',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.76rem',
-                    color: feedback.type === 'success' ? '#6ee7b7' : '#ff6b81',
+                    color: feedback.type === 'success' ? '#6ee7b7' : '#fda4af',
                     textAlign: 'center',
                   }}
                 >
-                  {feedback.text}
-                </span>
+                  <span>{feedback.text}</span>
+                  {feedback.mailtoHref && (
+                    <a href={feedback.mailtoHref} className="btn-glass" style={{ padding: '0.55rem 1.15rem', fontSize: '0.68rem' }}>
+                      <Mail size={14} />
+                      SEND VIA EMAIL APP
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </form>

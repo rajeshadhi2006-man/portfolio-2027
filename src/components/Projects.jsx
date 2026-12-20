@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { fetchPortfolioProjects } from '../lib/portfolioStorage';
 
 /**
@@ -68,22 +69,17 @@ function ProjectVisualAccent({ visualType }) {
  */
 export default function Projects() {
   const [selected, setSelected] = useState(null);
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState(null);
+  const [projects, setProjects] = useState(PORTFOLIO_DATA.projects);
 
   useEffect(() => {
     let active = true;
     fetchPortfolioProjects()
       .then((rows) => {
-        if (!active) return;
+        if (!active || !rows.length) return;
         setProjects(rows);
-        setLoading(false);
       })
-      .catch((err) => {
-        if (!active) return;
-        setLoadError(err instanceof Error ? err.message : 'Failed to load projects.');
-        setLoading(false);
+      .catch(() => {
+        // Keep 24/7 bundled projects when Supabase is paused or offline
       });
     return () => {
       active = false;
@@ -97,18 +93,6 @@ export default function Projects() {
         <h2 className="section-heading">
           PROJECTS<span className="dot">.</span>
         </h2>
-
-        {loading && (
-          <p style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-            LOADING PROJECTS FROM SUPABASE...
-          </p>
-        )}
-
-        {loadError && (
-          <p style={{ color: '#ff6b81', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-            {loadError}
-          </p>
-        )}
 
         <div className="projects-perspective">
           <div className="projects-grid">

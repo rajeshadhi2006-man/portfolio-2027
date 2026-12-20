@@ -27,9 +27,7 @@ const FILTERS = [
  */
 export default function Certifications() {
   const { certifications } = PORTFOLIO_DATA;
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState(null);
+  const [items, setItems] = useState(certifications.items);
   const [filter, setFilter] = useState('all');
   const [previewItem, setPreviewItem] = useState(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -45,14 +43,11 @@ export default function Certifications() {
     let active = true;
     fetchCertifications()
       .then((rows) => {
-        if (!active) return;
+        if (!active || !rows.length) return;
         setItems(rows);
-        setLoading(false);
       })
-      .catch((err) => {
-        if (!active) return;
-        setLoadError(err instanceof Error ? err.message : 'Failed to load certifications.');
-        setLoading(false);
+      .catch(() => {
+        // Keep 24/7 bundled certifications & certificate images when Supabase is paused
       });
     return () => {
       active = false;
@@ -224,18 +219,6 @@ export default function Certifications() {
             </div>
           </div>
         </div>
-
-        {loading && (
-          <p style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-            LOADING CERTIFICATIONS FROM SUPABASE...
-          </p>
-        )}
-
-        {loadError && (
-          <p style={{ color: '#ff6b81', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-            {loadError}
-          </p>
-        )}
 
         <div
           className="certs-scroll-shell"
