@@ -4,7 +4,7 @@
 -- Also upload files from public/certificates/*.png into Storage -> portfolio-assets/certificates/
 -- ============================================================================
 
--- 1. Seed 7 Projects
+-- 1. Seed 8 Projects
 insert into public.portfolio_projects (
   id, title, category, short_desc, abstract_points, stack, visual_type, sort_order
 ) values
@@ -77,6 +77,16 @@ insert into public.portfolio_projects (
   '["Nmap","Kali Linux","Network Scanning","Network Reconnaissance"]'::jsonb,
   'security',
   7
+),
+(
+  '08',
+  'Alpha Hunter',
+  'CYBERSECURITY / AI AUTOMATION',
+  'AI-powered cybersecurity terminal assistant for Kali Linux using Groq AI, Nmap, Nuclei, WhatWeb, and SQLite for evidence-based vulnerability analysis.',
+  '["An AI-powered cybersecurity terminal assistant designed for Kali Linux.","Uses Groq AI to understand natural-language security requests and plan testing workflows.","Intelligently selects suitable cybersecurity tools and generates context-aware commands.","Integrates Nmap, Nuclei, and WhatWeb for network scanning and vulnerability assessment.","Executes approved security commands and analyzes actual tool outputs.","Identifies potential vulnerabilities, evaluates severity, and provides CVE references and remediation suggestions where supported by evidence.","Uses SQLite to maintain investigation history, execution records, and security findings.","Aims to simplify cybersecurity operations through AI-assisted automation and evidence-based analysis."]'::jsonb,
+  '["Groq AI","Python","SQLite","Kali Linux","Nmap","Nuclei","WhatWeb","AI Automation","Network Security","Vulnerability Assessment","Command Execution"]'::jsonb,
+  'security',
+  8
 )
 on conflict (id) do update set
   title = excluded.title,

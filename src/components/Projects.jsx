@@ -76,7 +76,9 @@ export default function Projects() {
     fetchPortfolioProjects()
       .then((rows) => {
         if (!active || !rows.length) return;
-        setProjects(rows);
+        const dbIds = new Set(rows.map((r) => r.id));
+        const localOnly = PORTFOLIO_DATA.projects.filter((p) => !dbIds.has(p.id));
+        setProjects([...rows, ...localOnly]);
       })
       .catch(() => {
         // Keep 24/7 bundled projects when Supabase is paused or offline
