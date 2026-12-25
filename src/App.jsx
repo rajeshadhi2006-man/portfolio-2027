@@ -37,7 +37,7 @@ export default function App() {
 
       <Navbar onReplayIntro={handleReplayIntro} />
       <main>
-        <Hero />
+        <Hero introReady={introDone} introRunKey={introRunKey} />
         <Projects />
         <About />
         <SkillsAndStack />
