@@ -137,6 +137,7 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
     let rafId = 0;
     let cancelled = false;
     let dots = null;
+    const CANVAS_PAD = 110;
 
     const computeDrawBox = (cssWidth, cssHeight, natWidth, natHeight) => {
       if (!cssWidth || !cssHeight || !natWidth || !natHeight) {
@@ -158,7 +159,7 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
       const natH = imgEl.naturalHeight;
       if (!natW || !natH) return null;
 
-      const sampleW = 152;
+      const sampleW = 164;
       const sampleH = Math.max(1, Math.round((natH / natW) * sampleW));
       const offscreen = document.createElement('canvas');
       offscreen.width = sampleW;
@@ -177,21 +178,26 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
         for (let px = 0; px < sampleW; px += step) {
           const idx = (py * sampleW + px) * 4;
           const alpha = data[idx + 3];
-          if (alpha < 48) continue;
+          if (alpha < 44) continue;
 
           const nx = (px + 0.5) / sampleW;
           const ny = (py + 0.5) / sampleH;
           const dx = nx - 0.5;
-          const dy = ny - 0.45;
+          const dy = ny - 0.44;
           const dist = Math.hypot(dx, dy);
-          const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.4;
-          const scatterDist = 0.18 + Math.random() * 0.38 + dist * 0.18;
+          const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.75;
+          const scatterDist = 0.22 + Math.random() * 0.68 + dist * 0.28;
 
-          // Crumbled start coordinates confined cleanly within canvas bounds (no edge clipping)
-          const rawSx = nx + Math.cos(angle) * scatterDist + (Math.random() - 0.5) * 0.16;
-          const rawSy = ny + Math.sin(angle) * scatterDist * 0.78 + (Math.random() - 0.2) * 0.18;
-          const sx = Math.max(0.03, Math.min(0.97, rawSx));
-          const sy = Math.max(0.03, Math.min(0.97, rawSy));
+          // Dissolve into surrounding background space without hard rectangle clipping
+          const sx = Math.max(-0.24, Math.min(1.24, nx + Math.cos(angle) * scatterDist));
+          const sy = Math.max(
+            -0.22,
+            Math.min(1.2, ny + Math.sin(angle) * scatterDist * 0.82 - (Math.random() - 0.35) * 0.14),
+          );
+
+          // Elliptical radial distance from portrait center (matches image mask feathering)
+          const ellDist = Math.hypot((nx - 0.5) / 0.44, (ny - 0.44) / 0.46);
+          const isEmber = Math.random() < 0.32;
 
           sampled.push({
             nx,
@@ -202,10 +208,14 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
             g: data[idx + 1],
             b: data[idx + 2],
             a: alpha / 255,
-            size: 1.35 + Math.random() * 1.05,
-            delay: Math.min(0.32, dist * 0.28 + Math.random() * 0.14),
-            curlX: (Math.random() - 0.5) * 0.14,
-            curlY: (Math.random() - 0.5) * 0.12,
+            ellDist,
+            size: 1.2 + Math.random() * 1.05,
+            delay: Math.min(0.36, dist * 0.3 + Math.random() * 0.16),
+            curlX: (Math.random() - 0.5) * 0.18,
+            curlY: (Math.random() - 0.5) * 0.16,
+            bgR: isEmber ? 255 : 198,
+            bgG: isEmber ? 112 : 34,
+            bgB: isEmber ? 72 : 56,
           });
         }
       }
@@ -219,9 +229,11 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
       const cssHeight = imgEl.clientHeight;
       if (!cssWidth || !cssHeight) return;
 
+      const fullW = cssWidth + CANVAS_PAD * 2;
+      const fullH = cssHeight + CANVAS_PAD * 2;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetW = Math.round(cssWidth * dpr);
-      const targetH = Math.round(cssHeight * dpr);
+      const targetW = Math.round(fullW * dpr);
+      const targetH = Math.round(fullH * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
@@ -231,33 +243,40 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
       if (!ctx) return;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, cssWidth, cssHeight);
+      ctx.clearRect(0, 0, fullW, fullH);
 
       const box = computeDrawBox(cssWidth, cssHeight, imgEl.naturalWidth, imgEl.naturalHeight);
-      const tintBlend = Math.max(0, 1 - progress * 1.45);
+      const tintBlend = Math.pow(Math.max(0, 1 - progress * 1.22), 1.3);
 
       for (let i = 0; i < dots.length; i += 1) {
         const dot = dots[i];
         const localP = Math.max(0, Math.min(1, (progress - dot.delay) / (1 - dot.delay)));
         const eased = 1 - Math.pow(1 - localP, 3);
-        const arc = Math.sin(localP * Math.PI) * (1 - eased * 0.5);
+        const arc = Math.sin(localP * Math.PI) * (1 - eased * 0.45);
 
         const curNx = dot.sx + (dot.nx - dot.sx) * eased + dot.curlX * arc;
         const curNy = dot.sy + (dot.ny - dot.sy) * eased + dot.curlY * arc;
 
-        const x = box.x + curNx * box.w;
-        const y = box.y + curNy * box.h;
+        const x = CANVAS_PAD + box.x + curNx * box.w;
+        const y = CANVAS_PAD + box.y + curNy * box.h;
 
-        // Match the bottom vertical fade mask on the assembled portrait
+        // Soft background bleed fade at outer distances + smooth elliptical edge merge on arrival
+        const outerFade = Math.max(
+          0,
+          1 - Math.max(0, Math.hypot(curNx - 0.5, curNy - 0.46) - 0.62) / 0.55,
+        );
         const maskFade =
-          dot.ny > 0.78 ? Math.max(0, 1 - ((dot.ny - 0.78) / 0.22) * eased) : 1;
-        const alpha = dot.a * (0.45 + 0.55 * Math.min(1, localP * 1.4)) * maskFade;
-        if (alpha <= 0.02) continue;
+          dot.ellDist > 0.72
+            ? Math.max(0, 1 - ((dot.ellDist - 0.72) / 0.42) * eased)
+            : 1;
+        const emergeFade = 0.18 + 0.82 * Math.pow(localP, 0.75);
+        const alpha = dot.a * emergeFade * outerFade * maskFade;
+        if (alpha <= 0.015) continue;
 
-        const r = Math.round(dot.r + (239 - dot.r) * tintBlend * 0.55);
-        const g = Math.round(dot.g + (42 - dot.g) * tintBlend * 0.45);
-        const b = Math.round(dot.b + (68 - dot.b) * tintBlend * 0.45);
-        const radius = dot.size * (1 + (1 - eased) * 0.55);
+        const r = Math.round(dot.r + (dot.bgR - dot.r) * tintBlend);
+        const g = Math.round(dot.g + (dot.bgG - dot.g) * tintBlend);
+        const b = Math.round(dot.b + (dot.bgB - dot.b) * tintBlend);
+        const radius = dot.size * (0.72 + eased * 0.34);
 
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
         ctx.beginPath();
@@ -285,9 +304,9 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
         return;
       }
 
-      const assembleDuration = 1650;
-      const revealStart = 1220;
-      const revealDuration = 540;
+      const assembleDuration = 1850;
+      const revealStart = 1320;
+      const revealDuration = 620;
       const startTime = performance.now();
 
       const tick = (now) => {
