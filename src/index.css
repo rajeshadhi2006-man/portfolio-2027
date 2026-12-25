@@ -804,8 +804,8 @@ body {
   width: 92%;
   height: 90%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(239, 35, 60, 0.68) 0%, rgba(160, 10, 32, 0.32) 45%, transparent 72%);
-  filter: blur(46px);
+  background: radial-gradient(circle, rgba(239, 35, 60, 0.54) 0%, rgba(160, 10, 32, 0.22) 45%, transparent 72%);
+  filter: blur(50px);
   z-index: 0;
 }
 
@@ -826,9 +826,9 @@ body {
   object-position: center bottom;
   display: block;
   opacity: 0;
-  filter: drop-shadow(0 0 28px rgba(239, 35, 60, 0.36)) contrast(1.03);
-  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 44%, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 92% at 50% 44%, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+  filter: drop-shadow(0 0 26px rgba(239, 35, 60, 0.34)) contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 94% 96% at 50% 40%, #000 56%, rgba(0, 0, 0, 0.7) 78%, transparent 99%);
+  mask-image: radial-gradient(ellipse 94% 96% at 50% 40%, #000 56%, rgba(0, 0, 0, 0.7) 78%, transparent 99%);
 }
 
 .hero-portrait-dots-canvas {
@@ -838,17 +838,6 @@ body {
   height: calc(100% + 220px);
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 0 12px rgba(239, 35, 60, 0.28));
-}
-
-.hero-portrait-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background:
-    linear-gradient(to top, #070709 0%, rgba(7, 7, 9, 0.55) 16%, transparent 34%),
-    radial-gradient(ellipse 76% 84% at 50% 46%, transparent 62%, rgba(7, 7, 9, 0.65) 100%);
-  pointer-events: none;
 }
 
 /* Stats strip */

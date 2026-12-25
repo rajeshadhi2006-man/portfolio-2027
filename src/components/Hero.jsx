@@ -183,21 +183,25 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
           const nx = (px + 0.5) / sampleW;
           const ny = (py + 0.5) / sampleH;
           const dx = nx - 0.5;
-          const dy = ny - 0.44;
+          const dy = ny - 0.45;
           const dist = Math.hypot(dx, dy);
-          const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.75;
-          const scatterDist = 0.22 + Math.random() * 0.68 + dist * 0.28;
+          const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.9;
+          const scatterDist = 0.16 + Math.random() * 0.56 + dist * 0.24;
 
-          // Dissolve into surrounding background space without hard rectangle clipping
-          const sx = Math.max(-0.24, Math.min(1.24, nx + Math.cos(angle) * scatterDist));
-          const sy = Math.max(
-            -0.22,
-            Math.min(1.2, ny + Math.sin(angle) * scatterDist * 0.82 - (Math.random() - 0.35) * 0.14),
-          );
+          // Organic circular/radial scatter into the dark background (no square clamping)
+          let ox = dx + Math.cos(angle) * scatterDist;
+          let oy = dy + Math.sin(angle) * scatterDist * 0.9 - (Math.random() - 0.4) * 0.08;
+          const radialLen = Math.hypot(ox, oy);
+          const maxRadius = 0.68;
+          if (radialLen > maxRadius) {
+            const shrink = (maxRadius * (0.82 + Math.random() * 0.18)) / radialLen;
+            ox *= shrink;
+            oy *= shrink;
+          }
+          const sx = 0.5 + ox;
+          const sy = 0.46 + oy;
 
-          // Elliptical radial distance from portrait center (matches image mask feathering)
-          const ellDist = Math.hypot((nx - 0.5) / 0.44, (ny - 0.44) / 0.46);
-          const isEmber = Math.random() < 0.32;
+          const isEmber = Math.random() < 0.34;
 
           sampled.push({
             nx,
@@ -208,8 +212,7 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
             g: data[idx + 1],
             b: data[idx + 2],
             a: alpha / 255,
-            ellDist,
-            size: 1.2 + Math.random() * 1.05,
+            size: 1.15 + Math.random() * 1.05,
             delay: Math.min(0.36, dist * 0.3 + Math.random() * 0.16),
             curlX: (Math.random() - 0.5) * 0.18,
             curlY: (Math.random() - 0.5) * 0.16,
@@ -260,17 +263,16 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
         const x = CANVAS_PAD + box.x + curNx * box.w;
         const y = CANVAS_PAD + box.y + curNy * box.h;
 
-        // Soft background bleed fade at outer distances + smooth elliptical edge merge on arrival
+        // Smooth radial outer fade in background + elliptical edge merge matching CSS mask
         const outerFade = Math.max(
           0,
-          1 - Math.max(0, Math.hypot(curNx - 0.5, curNy - 0.46) - 0.62) / 0.55,
+          1 - Math.max(0, Math.hypot(curNx - 0.5, curNy - 0.46) - 0.46) / 0.34,
         );
-        const maskFade =
-          dot.ellDist > 0.72
-            ? Math.max(0, 1 - ((dot.ellDist - 0.72) / 0.42) * eased)
-            : 1;
-        const emergeFade = 0.18 + 0.82 * Math.pow(localP, 0.75);
-        const alpha = dot.a * emergeFade * outerFade * maskFade;
+        const ellDist = Math.hypot((dot.nx - 0.5) / 0.47, (dot.ny - 0.4) / 0.48);
+        const edgeMergeFade =
+          ellDist > 0.56 ? Math.max(0, 1 - ((ellDist - 0.56) / 0.43) * eased) : 1;
+        const emergeFade = 0.16 + 0.84 * Math.pow(localP, 0.78);
+        const alpha = dot.a * emergeFade * outerFade * edgeMergeFade;
         if (alpha <= 0.015) continue;
 
         const r = Math.round(dot.r + (dot.bgR - dot.r) * tintBlend);
@@ -362,7 +364,6 @@ function CrumbledDotsPortrait({ src, alt, introReady, replayKey }) {
         className="hero-portrait-dots-canvas"
         aria-hidden="true"
       />
-      <div className="hero-portrait-vignette" aria-hidden="true" />
     </div>
   );
 }
